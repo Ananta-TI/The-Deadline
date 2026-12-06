@@ -62,7 +62,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <span className="hidden items-center gap-2 rounded-[6px] border border-chalk/15 bg-panel/60 px-2.5 py-1.5 font-display text-[11px] font-medium tabular-nums tracking-[0.18em] text-strip sm:inline-flex">
-            <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-due" />
+            <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-due motion-reduce:animate-none" />
             05:00
           </span>
           <a

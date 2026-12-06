@@ -53,10 +53,10 @@ export function Frame({
         <CornerTicks />
       </div>
       {caption ? (
-        <figcaption className="mt-3 flex items-baseline justify-between gap-6 font-display text-[10px] uppercase tracking-[0.18em] text-chalk/45">
+        <figcaption className="mt-3 flex items-baseline justify-between gap-6 font-display text-[10px] uppercase tracking-[0.18em] text-chalk/50">
           <span>{caption}</span>
           {captionRight ? (
-            <span className="shrink-0 text-chalk/25">{captionRight}</span>
+            <span className="shrink-0 text-chalk/30">{captionRight}</span>
           ) : null}
         </figcaption>
       ) : null}

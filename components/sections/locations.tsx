@@ -14,7 +14,7 @@ const locations = [
 
 export function Locations() {
   return (
-    <section aria-labelledby="lokasi-title" className="relative border-y border-chalk/10 bg-panel/25">
+    <section id="lokasi" aria-labelledby="lokasi-title" className="relative border-y border-chalk/10 bg-panel/25">
       <div className="mx-auto w-full max-w-[1240px] px-5 py-16 lg:px-10 lg:py-20">
         <Reveal className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
@@ -63,11 +63,11 @@ export function Locations() {
                     {location.index}
                   </span>
                 </div>
-                <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-chalk/10 pt-3">
+                <div className="mt-3 border-t border-chalk/10 pt-3">
                   <h3 className="font-display text-[13.5px] font-semibold tracking-[0.02em] text-chalk/90">
                     {location.name}
                   </h3>
-                  <p className="text-right font-sans text-[11px] leading-tight text-chalk/40">
+                  <p className="mt-1 font-sans text-[11.5px] leading-snug text-chalk/40">
                     {location.note}
                   </p>
                 </div>

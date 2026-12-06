@@ -147,13 +147,13 @@ export function SkillPanel() {
       </div>
 
       <div className="relative grid grid-cols-3 gap-2 p-4 sm:gap-3 sm:p-5">
-        <div className="flex flex-col justify-between gap-3 border border-chalk/12 bg-night/50 p-2.5 sm:p-3">
-          <Keycap>E</Keycap>
+        <div className="flex flex-col justify-between gap-2 border border-chalk/12 bg-night/50 p-2 sm:gap-3 sm:p-3">
+          <Keycap className="self-start">E</Keycap>
           <div>
-            <p className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-chalk/85">
+            <p className="font-display text-[10px] font-semibold uppercase tracking-[0.1em] text-chalk/85 sm:text-[11px] sm:tracking-[0.14em]">
               Periksa
             </p>
-            <p className="mt-1 font-sans text-[11px] leading-snug text-chalk/40">
+            <p className="mt-1 hidden font-sans text-[11px] leading-snug text-chalk/40 sm:block">
               Objek, buku, pintu
             </p>
           </div>
@@ -170,11 +170,11 @@ export function SkillPanel() {
         >
           <div className="flex w-full items-center justify-between">
             <Keycap active={phase !== "idle"}>Q</Keycap>
-            <span className="font-display text-[9px] uppercase tracking-[0.16em] text-chalk/35">
+            <span className="hidden font-display text-[9px] uppercase tracking-[0.16em] text-chalk/35 sm:inline">
               10s / 30s
             </span>
           </div>
-          <div className="relative grid h-[86px] w-[86px] place-items-center sm:h-[94px] sm:w-[94px]">
+          <div className="relative grid h-[72px] w-[72px] place-items-center sm:h-[94px] sm:w-[94px]">
             <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full -rotate-90">
               <circle
                 cx="60"
@@ -201,12 +201,12 @@ export function SkillPanel() {
             </svg>
             <div className="relative text-center leading-none">
               <p
-                className={`font-display text-[22px] font-bold tabular-nums ${phaseCopy[phase].tone}`}
+                className={`font-display text-[18px] font-bold tabular-nums sm:text-[22px] ${phaseCopy[phase].tone}`}
               >
                 {phase === "idle" ? "10" : seconds}
-                <span className="ml-0.5 text-[11px] font-medium text-chalk/40">s</span>
+                <span className="ml-0.5 text-[10px] font-medium text-chalk/40">s</span>
               </p>
-              <p className="mt-1 font-display text-[8.5px] uppercase tracking-[0.2em] text-chalk/40">
+              <p className="mt-1 font-display text-[8px] uppercase tracking-[0.16em] text-chalk/40 sm:text-[8.5px] sm:tracking-[0.2em]">
                 {phaseCopy[phase].label}
               </p>
             </div>
@@ -217,7 +217,7 @@ export function SkillPanel() {
         </div>
 
         <div className="flex flex-col justify-between gap-3 border border-dashed border-chalk/12 bg-night/30 p-2.5 sm:p-3">
-          <Keycap className="opacity-50">F</Keycap>
+          <Keycap className="self-start opacity-50">F</Keycap>
           <div>
             <p className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-chalk/35">
               Strip
@@ -252,22 +252,28 @@ export function SkillPanel() {
         </ul>
       </div>
 
-      <div className="relative flex flex-col gap-3 border-t border-chalk/10 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-        <p className="font-display text-[10px] uppercase tracking-[0.16em] text-strip">
-          Aktif 10 detik · Cooldown 30 detik
-        </p>
+      <div className="relative flex justify-end border-t border-chalk/10 px-4 py-4 sm:px-5">
         <button
           type="button"
           onClick={activate}
           disabled={phase !== "idle"}
           aria-keyshortcuts="q"
-          className={`inline-flex items-center justify-center gap-2 rounded-[6px] px-3.5 py-2 font-display text-[12px] font-semibold transition-colors duration-200 ${
+          className={`inline-flex w-full items-center justify-center gap-2 rounded-[6px] px-3.5 py-2.5 font-display text-[12px] font-semibold transition-colors duration-200 sm:w-auto ${
             phase === "idle"
               ? "bg-sight text-night hover:bg-[#5ee9dd]"
               : "cursor-not-allowed border border-chalk/15 bg-night/40 text-chalk/40"
           }`}
         >
-          <Keycap className="h-6 min-w-6 bg-transparent text-[10px]">Q</Keycap>
+          <span
+            aria-hidden
+            className={`grid h-5 w-5 place-items-center rounded-[3px] border text-[10px] font-semibold leading-none ${
+              phase === "idle"
+                ? "border-night/30 text-night/70"
+                : "border-chalk/20 text-chalk/40"
+            }`}
+          >
+            Q
+          </span>
           {phase === "idle"
             ? "Aktifkan Core Sight"
             : phase === "active"

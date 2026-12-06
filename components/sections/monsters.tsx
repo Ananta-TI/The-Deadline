@@ -28,7 +28,7 @@ export function Monsters() {
         <Reveal className="grid gap-8 border-b border-chalk/10 pb-10 lg:grid-cols-[1fr_320px] lg:items-end lg:gap-16">
           <div>
             <Overline tone="due">04 — Almanak</Overline>
-            <h2 className="mt-5 max-w-[22ch] font-display text-[clamp(2.1rem,4.6vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.02em]">
+            <h2 className="mt-5 max-w-[22ch] text-balance font-display text-[clamp(2.1rem,4.6vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.02em]">
               Mereka ikut menghitung.
             </h2>
           </div>
@@ -43,9 +43,9 @@ export function Monsters() {
             src="/media/art-monster-clock.png"
             alt="Ilustrasi ungu: murid ketakutan dan sosok gelap bermata putih di belakangnya, jam dinding menunjukkan pukul 4:45"
             sizes="(max-width: 1240px) 100vw, 1160px"
-            ratioClass="aspect-[16/10] lg:aspect-[21/9]"
+            ratioClass="aspect-[16/9]"
             caption="Almanak, halaman 12 — 04:45"
-            captionRight="03 / 09"
+            captionRight="Almanak"
           />
         </Reveal>
 
@@ -81,7 +81,12 @@ export function Monsters() {
                 imageClassName="bg-[#3b3b3d] object-contain p-1"
                 caption="Player"
                 captionRight="Model"
-              />
+              >
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(14,18,32,0.4)_100%)]"
+                />
+              </Frame>
               <Frame
                 src="/media/char-monster.png"
                 alt="Model 3D monster berkepala jam dengan tubuh kurus kecokelatan"
@@ -90,10 +95,15 @@ export function Monsters() {
                 imageClassName="bg-[#3b3b3d] object-contain p-1"
                 caption="Clock head"
                 captionRight="Model"
-              />
+              >
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(14,18,32,0.4)_100%)]"
+                />
+              </Frame>
             </div>
             <p className="mt-3 font-sans text-[11px] leading-snug text-chalk/30">
-              Model 3D dari Blender. Masih T-pose dan belum di-rig.
+              Model 3D dari Blender. Masih pose dasar dan belum di-rig.
             </p>
           </Reveal>
         </div>

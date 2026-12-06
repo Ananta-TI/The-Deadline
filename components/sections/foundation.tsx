@@ -32,7 +32,7 @@ export function Foundation() {
               sizes="(max-width: 1024px) 100vw, 580px"
               ratioClass="aspect-[4/3]"
               caption="Ilustrasi — Foundation utuh"
-              captionRight="02 / 09"
+              captionRight="Lore"
             />
 
             <dl className="mt-8 border-t border-chalk/10">

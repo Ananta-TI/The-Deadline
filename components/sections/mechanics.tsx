@@ -86,13 +86,25 @@ export function Mechanics() {
               </blockquote>
             </figure>
 
-            <p className="mt-8 font-display text-[10.5px] uppercase leading-relaxed tracking-[0.18em] text-strip">
-              Skill aktif 10 detik. Cooldown 30 detik.
-            </p>
-            <p className="mt-2 max-w-[42ch] text-[13px] leading-relaxed text-chalk/40">
+            <p className="mt-8 max-w-[42ch] text-[13px] leading-relaxed text-chalk/40">
               Jangan habiskan cahayanya di koridor kosong. Monster tidak
               menunggu kamu selesai melihat.
             </p>
+
+            <dl className="mt-6 grid max-w-[360px] grid-cols-2 gap-6 border-t border-chalk/10 pt-4">
+              <div>
+                <dt className="font-display text-[9px] uppercase tracking-[0.22em] text-chalk/35">
+                  Durasi
+                </dt>
+                <dd className="mt-1.5 font-display text-[12.5px] text-strip">10 detik</dd>
+              </div>
+              <div>
+                <dt className="font-display text-[9px] uppercase tracking-[0.22em] text-chalk/35">
+                  Cooldown
+                </dt>
+                <dd className="mt-1.5 font-display text-[12.5px] text-strip">30 detik</dd>
+              </div>
+            </dl>
           </Reveal>
 
           <Reveal delay={120} className="lg:sticky lg:top-24 lg:self-start">

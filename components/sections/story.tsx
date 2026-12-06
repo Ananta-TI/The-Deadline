@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { Frame } from "@/components/frame";
 import { Overline } from "@/components/overline";
 import { Reveal } from "@/components/reveal";
@@ -27,7 +29,7 @@ export function Story() {
         <Reveal className="grid gap-8 border-b border-chalk/10 pb-10 lg:grid-cols-[1fr_320px] lg:items-end lg:gap-16">
           <div>
             <Overline>01 — Awal cerita</Overline>
-            <h2 className="mt-5 max-w-[20ch] font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-[-0.02em] text-chalk">
+            <h2 className="mt-5 max-w-[24ch] text-balance font-display text-[clamp(2rem,4vw,3.15rem)] font-bold leading-[1.05] tracking-[-0.02em] text-chalk">
               Kamu tertidur di perpustakaan. Kamu bangun di tempat yang salah.
             </h2>
           </div>
@@ -48,14 +50,12 @@ export function Story() {
               captionRight="Cutscene"
             />
 
-            <figure className="mt-8 flex gap-5 border-l-2 border-due/70 pl-5">
-              <blockquote className="max-w-[34ch] font-sans text-[19px] italic leading-[1.5] text-chalk/85">
+            <figure className="mt-8 border-l-2 border-due/70 pl-5">
+              <blockquote className="max-w-[34ch] font-sans text-[20px] italic leading-[1.5] text-chalk/85">
                 “Without the Foundation, this academy will—”
               </blockquote>
-              <figcaption className="mt-auto shrink-0 font-display text-[9px] uppercase tracking-[0.2em] text-chalk/35">
-                Player
-                <br />
-                kalimat terputus
+              <figcaption className="mt-3 font-display text-[9px] uppercase tracking-[0.2em] text-chalk/35">
+                Player — kalimat yang tidak pernah selesai
               </figcaption>
             </figure>
           </Reveal>
@@ -88,6 +88,55 @@ export function Story() {
             </p>
           </Reveal>
         </div>
+
+        <Reveal delay={80} className="mt-14">
+          <div className="flex items-baseline justify-between gap-6 border-b border-chalk/10 pb-3">
+            <p className="font-display text-[9px] uppercase tracking-[0.24em] text-chalk/35">
+              Tiga potongan pembuka
+            </p>
+            <p className="font-display text-[9px] uppercase tracking-[0.24em] text-chalk/25">
+              Cutscene
+            </p>
+          </div>
+          <ol className="mt-4 grid grid-cols-3 gap-px bg-chalk/12">
+            {[
+              {
+                src: "/media/art-keyboard.png",
+                label: "01 — tugas yang tidak selesai",
+                alt: "Ilustrasi ungu: tangan di atas keyboard dan layar monitor yang menyala",
+              },
+              {
+                src: "/media/art-shoes.png",
+                label: "02 — berjalan keluar",
+                alt: "Ilustrasi ungu: kaki dan sepatu berjalan di lantai gelap",
+              },
+              {
+                src: "/media/art-student.png",
+                label: "03 — menghadap Foundation",
+                alt: "Ilustrasi ungu: punggung seorang murid menghadap bola kristal",
+              },
+            ].map((shot) => (
+              <li key={shot.label} className="bg-night">
+                <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">
+                  <Image
+                    src={shot.src}
+                    alt={shot.alt}
+                    fill
+                    sizes="(max-width: 768px) 33vw, 380px"
+                    className="object-cover"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(14,18,32,0.55)_100%)]"
+                  />
+                </div>
+                <p className="border-t border-chalk/10 px-2.5 py-2.5 font-display text-[8.5px] uppercase leading-snug tracking-[0.16em] text-chalk/45 sm:px-3 sm:text-[9px]">
+                  {shot.label}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </div>
     </section>
   );

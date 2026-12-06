@@ -35,7 +35,7 @@ export function Endings() {
     <section id="ending" className="relative overflow-hidden border-t border-chalk/10 py-20 md:py-28">
       <div
         aria-hidden
-        className="pointer-events-none absolute right-0 top-0 hidden h-full w-[62%] opacity-25 [mask-image:linear-gradient(to_left,black_10%,transparent_92%)] lg:block"
+        className="pointer-events-none absolute right-0 top-0 hidden h-full w-[62%] opacity-20 [mask-image:linear-gradient(to_left,black_10%,transparent_92%)] lg:block"
       >
         <Image
           src="/media/art-clocks.png"

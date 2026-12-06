@@ -17,7 +17,7 @@ export function Closing() {
         <Reveal className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <Overline>Sebelum pukul 05:00</Overline>
-            <h2 className="mt-5 max-w-[18ch] font-display text-[clamp(2.2rem,5.2vw,4rem)] font-bold leading-[0.98] tracking-[-0.03em]">
+            <h2 className="mt-5 max-w-[18ch] text-balance font-display text-[clamp(2.2rem,5.2vw,4rem)] font-bold leading-[0.98] tracking-[-0.03em]">
               Kerjakan tugasmu.
             </h2>
             <p className="mt-5 max-w-[46ch] text-[15px] leading-[1.75] text-chalk/55">

@@ -58,7 +58,7 @@ export function SiteFooter() {
               dibuat di Blender.
             </p>
             <p className="mt-4 font-display text-[10px] uppercase tracking-[0.18em] text-strip/70">
-              Fondasi: Chakra Petch · Hanken Grotesk
+              Tipografi: Chakra Petch · Hanken Grotesk
             </p>
           </div>
         </div>

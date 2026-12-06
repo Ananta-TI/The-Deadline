@@ -18,7 +18,7 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto w-full max-w-[1240px] px-5 pt-28 lg:px-10 lg:pt-36">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+        <div className="grid items-start gap-14 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <Reveal>
             <Overline>A game by Nexus Team</Overline>
 
@@ -54,8 +54,36 @@ export function Hero() {
                 Coba Core Sight
               </a>
             </div>
+          </Reveal>
 
-            <dl className="mt-12 grid max-w-[520px] grid-cols-3 gap-4 border-t border-chalk/10 pt-5">
+          <Reveal delay={140} className="lg:pl-2">
+            <Frame
+              src="/media/art-foundation-dark.png"
+              alt="Ilustrasi Foundation yang dikelilingi siluet monster bermata putih"
+              priority
+              sizes="(max-width: 1024px) 100vw, 560px"
+              caption="Malam pertama — Foundation retak"
+              captionRight="Key art"
+              className="group"
+              imageClassName="group-hover:scale-[1.02]"
+            >
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-[radial-gradient(120%_100%_at_50%_40%,transparent_35%,rgba(14,18,32,0.55)_100%)]"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 border-t border-chalk/15 bg-night/80 px-3 py-2 font-display text-[9.5px] uppercase tracking-[0.18em] backdrop-blur-sm">
+                <span className="flex items-center gap-2 text-chalk/70">
+                  <span
+                    aria-hidden
+                    className="h-1.5 w-1.5 animate-pulse bg-due motion-reduce:animate-none"
+                  />
+                  Foundation: retak
+                </span>
+                <span className="tabular-nums text-strip">T–05:00:00</span>
+              </div>
+            </Frame>
+
+            <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-chalk/10 pt-4">
               {facts.map((fact) => (
                 <div key={fact.label}>
                   <dt className="font-display text-[9px] uppercase tracking-[0.24em] text-chalk/35">
@@ -67,31 +95,6 @@ export function Hero() {
                 </div>
               ))}
             </dl>
-          </Reveal>
-
-          <Reveal delay={140} className="lg:pl-2">
-            <Frame
-              src="/media/art-foundation-dark.png"
-              alt="Ilustrasi Foundation yang dikelilingi siluet monster bermata putih"
-              priority
-              sizes="(max-width: 1024px) 100vw, 560px"
-              caption="Key art — malam pertama"
-              captionRight="01 / 09"
-              className="group"
-              imageClassName="group-hover:scale-[1.02]"
-            >
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-[radial-gradient(120%_100%_at_50%_40%,transparent_35%,rgba(14,18,32,0.55)_100%)]"
-              />
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 border-t border-chalk/15 bg-night/80 px-3 py-2 font-display text-[9.5px] uppercase tracking-[0.18em] backdrop-blur-sm">
-                <span className="flex items-center gap-2 text-chalk/70">
-                  <span aria-hidden className="h-1.5 w-1.5 animate-pulse bg-due" />
-                  Foundation: retak
-                </span>
-                <span className="tabular-nums text-strip">T–05:00:00</span>
-              </div>
-            </Frame>
           </Reveal>
         </div>
       </div>
