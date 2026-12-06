@@ -24,15 +24,32 @@ const controls = [
   },
 ];
 
+const devNotes = [
+  {
+    step: "01",
+    title: "Menyusun Kardus",
+    copy: "Mulai dari menyusun blok kardus sederhana untuk menguji jarak pandang, skala koridor, dan membaca arah ruang tanpa aset rumit.",
+  },
+  {
+    step: "02",
+    title: "Logika Jejak",
+    copy: "Prinsip dasar dari blok kardus tadi diterjemahkan menjadi sistem Core Sight—membuat jejak tak kasatmata mudah terbaca dalam 10 detik.",
+  },
+];
+
 export function Mechanics() {
   return (
-    <section id="mekanik" className="relative border-t border-chalk/10 py-20 md:py-28">
+    <section
+      id="mekanik"
+      className="relative border-t border-chalk/10 py-20 md:py-28"
+    >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_80%_30%,rgba(48,224,208,0.06),transparent_70%)]"
       />
       <div className="relative mx-auto w-full max-w-[1240px] px-5 lg:px-10">
-        <Reveal className="grid gap-8 border-b border-chalk/10 pb-10 lg:grid-cols-[1fr_320px] lg:items-end lg:gap-16">
+        {/* Header Section */}
+        <Reveal className="grid gap-8 border-b border-chalk/10 pb-10 lg:grid-cols-[1fr_340px] lg:items-end lg:gap-16">
           <div>
             <Overline tone="sight">03 — Mekanik</Overline>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4.6vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.02em]">
@@ -48,6 +65,7 @@ export function Mechanics() {
           </p>
         </Reveal>
 
+        {/* Main Grid: Controls & Lore (Left) + HUD Preview (Right) */}
         <div className="mt-12 grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
           <Reveal className="order-2 lg:order-1">
             <ul className="border-t border-chalk/10">
@@ -96,13 +114,17 @@ export function Mechanics() {
                 <dt className="font-display text-[9px] uppercase tracking-[0.22em] text-chalk/35">
                   Durasi
                 </dt>
-                <dd className="mt-1.5 font-display text-[12.5px] text-strip">10 detik</dd>
+                <dd className="mt-1.5 font-display text-[12.5px] text-strip">
+                  10 detik
+                </dd>
               </div>
               <div>
                 <dt className="font-display text-[9px] uppercase tracking-[0.22em] text-chalk/35">
                   Cooldown
                 </dt>
-                <dd className="mt-1.5 font-display text-[12.5px] text-strip">30 detik</dd>
+                <dd className="mt-1.5 font-display text-[12.5px] text-strip">
+                  30 detik
+                </dd>
               </div>
             </dl>
           </Reveal>
@@ -122,6 +144,45 @@ export function Mechanics() {
             </p>
           </Reveal>
         </div>
+
+        {/* Bottom Architectural Strip: Back to Basic */}
+        <Reveal
+          delay={180}
+          className="mt-16 border-t border-chalk/10 pt-10 lg:mt-20"
+        >
+          <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+            <div>
+              <Overline tone="sight">Filosofi Implementasi</Overline>
+              <h3 className="mt-3 font-display text-lg font-semibold tracking-[-0.01em] text-chalk/90 sm:text-xl">
+                Back to Basic — Dari Menyusun Kardus
+              </h3>
+              <p className="mt-2.5 max-w-[42ch] text-[13.5px] leading-[1.75] text-chalk/50">
+                Core Sight dirancang dengan pendekatan kembali ke dasar. Sebelum
+                menulis logika deteksi yang kompleks, semuanya diuji lewat
+                susunan kardus sederhana untuk memahami bagaimana pemain membaca
+                ruang dan petunjuk visual.
+              </p>
+            </div>
+
+            <div className="grid gap-6 border-t border-chalk/10 pt-6 sm:grid-cols-2 lg:border-t-0 lg:border-l lg:border-chalk/10 lg:pt-0 lg:pl-10">
+              {devNotes.map((item) => (
+                <div key={item.step} className="flex flex-col justify-between">
+                  <div>
+                    <span className="font-display text-[10px] uppercase tracking-[0.22em] text-sight/75">
+                      Tahap {item.step}
+                    </span>
+                    <h4 className="mt-2 font-display text-[14px] font-semibold uppercase tracking-[0.08em] text-chalk/85">
+                      {item.title}
+                    </h4>
+                    <p className="mt-2 text-[13.5px] leading-[1.7] text-chalk/50">
+                      {item.copy}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
