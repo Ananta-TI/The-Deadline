@@ -47,7 +47,7 @@ async function settle(page) {
     await page.screenshot({ path: `${OUT}/${name}-full.png`, fullPage: true });
 
     if (name !== "desktop") {
-      for (const id of ["cerita", "mekanik", "monster", "ending", "tim"]) {
+      for (const id of ["cerita", "mekanik", "monster", "ending", "tim", "berkas"]) {
         const el = await page.$(`#${id}`);
         if (el) {
           await page.waitForTimeout(800);
@@ -67,7 +67,7 @@ async function settle(page) {
     }
 
     if (name === "desktop") {
-      for (const id of ["cerita", "lokasi", "foundation", "mekanik", "monster", "ending", "tim"]) {
+      for (const id of ["cerita", "lokasi", "foundation", "mekanik", "monster", "ending", "tim", "berkas"]) {
         const el = await page.$(`#${id}`);
         if (el) {
           await page.waitForTimeout(800);

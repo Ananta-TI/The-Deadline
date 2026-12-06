@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
+import { AssetLinks } from "@/components/sections/asset-links";
 import { Closing } from "@/components/sections/closing";
 import { Credits } from "@/components/sections/credits";
 import { Endings } from "@/components/sections/endings";
@@ -23,6 +24,7 @@ export default function Page() {
         <Monsters />
         <Endings />
         <Credits />
+        <AssetLinks />
         <Closing />
       </main>
       <SiteFooter />
