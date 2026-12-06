@@ -22,7 +22,7 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -104,7 +104,39 @@
     filter: saturate(0.72) contrast(1.06) brightness(0.9);
   }
 
+  /* Teal sweep used by the Core Sight HUD while the skill is active. */
+  .sight-scan {
+    background-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--color-sight) 6%, transparent) 34%,
+      color-mix(in srgb, var(--color-sight) 30%, transparent) 50%,
+      color-mix(in srgb, var(--color-sight) 6%, transparent) 66%,
+      transparent 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 34%;
+    animation: sight-scan 2.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sight-scan {
+      animation: none;
+      background-position: 0 50%;
+      opacity: 0.35;
+    }
+  }
+
   .ledger-row:last-child {
     border-bottom-width: 0;
+  }
+}
+
+@keyframes sight-scan {
+  from {
+    background-position: 0 -45%;
+  }
+  to {
+    background-position: 0 135%;
   }
 }

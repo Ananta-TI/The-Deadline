@@ -1,4 +1,3 @@
-import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteHeader } from "@/components/site-header";
 import { Closing } from "@/components/sections/closing";
 import { Credits } from "@/components/sections/credits";
@@ -14,7 +13,6 @@ import { Story } from "@/components/sections/story";
 export default function Page() {
   return (
     <>
-      <ScrollProgress />
       <SiteHeader />
       <main>
         <Hero />

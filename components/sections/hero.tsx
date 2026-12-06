@@ -5,7 +5,7 @@ import { Reveal } from "@/components/reveal";
 const facts = [
   { label: "Genre", value: "Horor psikologis" },
   { label: "Waktu", value: "00:00 — 05:00" },
-  { label: "Kunci", value: "E · Q · F" },
+  { label: "Kunci", value: "E · G · F" },
 ];
 
 export function Hero() {

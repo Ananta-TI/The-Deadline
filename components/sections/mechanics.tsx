@@ -11,7 +11,7 @@ const controls = [
     locked: false,
   },
   {
-    key: "Q",
+    key: "G",
     name: "Core Sight",
     copy: "Jejak monster terlihat selama skill menyala. Aktif 10 detik, cooldown 30 detik.",
     locked: false,
@@ -49,14 +49,14 @@ export function Mechanics() {
         </Reveal>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
-          <Reveal>
+          <Reveal className="order-2 lg:order-1">
             <ul className="border-t border-chalk/10">
               {controls.map((control) => (
                 <li
                   key={control.key}
                   className="grid grid-cols-[auto_1fr] gap-4 border-b border-chalk/10 py-5"
                 >
-                  <Keycap active={control.key === "Q"}>{control.key}</Keycap>
+                  <Keycap active={control.key === "G"}>{control.key}</Keycap>
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
                       <h3 className="font-display text-[15px] font-semibold uppercase tracking-[0.1em] text-chalk/90">
@@ -107,15 +107,18 @@ export function Mechanics() {
             </dl>
           </Reveal>
 
-          <Reveal delay={120} className="lg:sticky lg:top-24 lg:self-start">
+          <Reveal
+            delay={120}
+            className="order-1 lg:order-2 lg:sticky lg:top-24 lg:self-start"
+          >
             <SkillPanel />
             <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[11.5px] text-chalk/35">
               <span>Rekonstruksi HUD dari dokumen desain.</span>
               <span className="text-chalk/25">Tekan</span>
               <span className="font-display text-[10px] uppercase tracking-[0.14em] text-chalk/55">
-                Q
+                G
               </span>
-              <span className="text-chalk/25">atau tombolnya untuk mencoba.</span>
+              <span className="text-chalk/25">atau klik slot untuk mencoba.</span>
             </p>
           </Reveal>
         </div>

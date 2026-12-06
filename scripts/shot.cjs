@@ -14,8 +14,8 @@ async function settle(page) {
     await page.waitForTimeout(60);
   }
   await page.waitForTimeout(400);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(300);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(700);
 }
 
 (async () => {
@@ -49,32 +49,51 @@ async function settle(page) {
     if (name !== "desktop") {
       for (const id of ["cerita", "mekanik", "monster", "ending", "tim"]) {
         const el = await page.$(`#${id}`);
-        if (el) await el.screenshot({ path: `${OUT}/${name}-section-${id}.png` });
+        if (el) {
+          await page.waitForTimeout(800);
+          await el.screenshot({ path: `${OUT}/${name}-section-${id}.png` });
+        }
       }
       const closing = await page.$("main > section:last-of-type");
-      if (closing) await closing.screenshot({ path: `${OUT}/${name}-closing.png` });
+      if (closing) {
+        await page.waitForTimeout(350);
+        await closing.screenshot({ path: `${OUT}/${name}-closing.png` });
+      }
       const footer = await page.$("footer");
-      if (footer) await footer.screenshot({ path: `${OUT}/${name}-footer.png` });
+      if (footer) {
+        await page.waitForTimeout(350);
+        await footer.screenshot({ path: `${OUT}/${name}-footer.png` });
+      }
     }
 
     if (name === "desktop") {
       for (const id of ["cerita", "lokasi", "foundation", "mekanik", "monster", "ending", "tim"]) {
         const el = await page.$(`#${id}`);
-        if (el) await el.screenshot({ path: `${OUT}/section-${id}.png` });
+        if (el) {
+          await page.waitForTimeout(800);
+          await el.screenshot({ path: `${OUT}/section-${id}.png` });
+        }
       }
       const closing = await page.$("main > section:last-of-type");
-      if (closing) await closing.screenshot({ path: `${OUT}/closing.png` });
-      await page.$("footer").then((f) => f && f.screenshot({ path: `${OUT}/footer.png` }));
-
-      const panel = page.locator("#mekanik");
-      await panel.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(200);
-      await page.getByRole("button", { name: /Aktifkan Core Sight/ }).click();
-      await page.waitForTimeout(1200);
-      await panel.screenshot({ path: `${OUT}/hud-active.png` });
-      await page.waitForTimeout(9500);
-      await panel.screenshot({ path: `${OUT}/hud-cooldown.png` });
+      if (closing) {
+        await page.waitForTimeout(350);
+        await closing.screenshot({ path: `${OUT}/closing.png` });
+      }
+      await page.$("footer").then(async (f) => {
+        if (!f) return;
+        await page.waitForTimeout(350);
+        await f.screenshot({ path: `${OUT}/footer.png` });
+      });
     }
+
+    const panel = page.locator("[data-skill-panel]");
+    await panel.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await page.getByRole("button", { name: /Aktifkan Core Sight/ }).click();
+    await page.waitForTimeout(900);
+    await panel.screenshot({ path: `${OUT}/${name}-hud-active.png` });
+    await page.waitForTimeout(9600);
+    await panel.screenshot({ path: `${OUT}/${name}-hud-cooldown.png` });
 
     await page.close();
   }
